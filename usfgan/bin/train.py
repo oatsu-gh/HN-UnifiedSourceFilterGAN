@@ -396,7 +396,7 @@ class Trainer:
                 self.optimizer[key].eval()
         # calculate loss for each batch
         for eval_steps_per_epoch, batch in enumerate(
-            tqdm(self.data_loader["valid"], desc="[eval]"), 1
+            tqdm(self.data_loader["valid"], desc="[eval]", mininterval=0.01), 1
         ):
             # eval one step
             self._eval_step(batch)
@@ -467,6 +467,7 @@ class Trainer:
             [y_real_batch, y_fake_batch, s_batch, h_batch, n_batch],
             ["real", "fake", "source", "harmonic", "noise"],
             [True, True, True, False, False],
+            strict=True,
         ):
             if audio is not None:
                 audio = audio.view(-1).cpu().numpy()
